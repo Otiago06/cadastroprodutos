@@ -1,0 +1,421 @@
+{
+  "format": "cadastro-produtos",
+  "version": 1,
+  "exportedAt": "2026-12-06T13:42:04.761Z",
+  "products": [
+    {
+      "code": "12616850",
+      "description": "ANEL BUJAO CARTER",
+      "unit": "unidade",
+      "price": 15.97
+    },
+    {
+      "code": "19527222",
+      "description": "PASTILHA DE FREIO ACDELCO",
+      "unit": "unidade",
+      "price": 124.31
+    },
+    {
+      "code": "19527753",
+      "description": "DISCO FREIO ACDELCO",
+      "unit": "unidade",
+      "price": 124.31
+    },
+    {
+      "code": "2DD550862",
+      "description": "OLEO MOTOR 05W30 DEXOS1",
+      "unit": "porção",
+      "price": 6.39
+    },
+    {
+      "code": "26241944",
+      "description": "ELEMENTO FILTRA AR",
+      "unit": "unidade",
+      "price": 38.46
+    },
+    {
+      "code": "52102242",
+      "description": "FILTRO POLEN A/C",
+      "unit": "unidade",
+      "price": 31.87
+    },
+    {
+      "code": "55509268",
+      "description": "FILTRO OLEO LUBRIFICANTE",
+      "unit": "unidade",
+      "price": 58.49
+    },
+    {
+      "code": "98551028",
+      "description": "FLUIDO DE FREIO DOT4",
+      "unit": "unidade",
+      "price": 19.89
+    },
+    {
+      "code": "13591405",
+      "description": "LAMPADA DE FREIO P21/5W",
+      "unit": "unidade",
+      "price": 96.63
+    },
+    {
+      "code": "2PP0615BR",
+      "description": "LIMPEZA DA CAIXA EVAPORADORA",
+      "unit": "unidade",
+      "price": 67.17
+    },
+    {
+      "code": "12538938",
+      "description": "PILHA ELETRICA DE LITIO CR 1032",
+      "unit": "unidade",
+      "price": 45.21
+    },
+    {
+      "code": "13500813",
+      "description": "LAMPADA 2 POLOS VIDRO PINGAO",
+      "unit": "unidade",
+      "price": 93.66
+    },
+    {
+      "code": "13503422",
+      "description": "LAMPADA PINGAO MEIA LUZ",
+      "unit": "unidade",
+      "price": 2.1
+    },
+    {
+      "code": "19522237",
+      "description": "LAMPADA H4",
+      "unit": "unidade",
+      "price": 11.37
+    },
+    {
+      "code": "19522355",
+      "description": "ELEMENTO FILTRA AR",
+      "unit": "unidade",
+      "price": 38.46
+    },
+    {
+      "code": "2DD550864",
+      "description": "OLEO MOTOR 0W20 DEXOS1",
+      "unit": "porção",
+      "price": 7.8
+    },
+    {
+      "code": "26311882",
+      "description": "AMORTECEDOR DIANTEIRO LE",
+      "unit": "unidade",
+      "price": 0
+    },
+    {
+      "code": "26311883",
+      "description": "AMORTECEDOR DIANTEIRO LD",
+      "unit": "unidade",
+      "price": 0
+    },
+    {
+      "code": "26311890",
+      "description": "AMORTECEDOR TRASEIRO",
+      "unit": "unidade",
+      "price": 0
+    },
+    {
+      "code": "26333049",
+      "description": "COXIM AMORTECEDOR DIANTEIRO",
+      "unit": "unidade",
+      "price": 198.25
+    },
+    {
+      "code": "19527229",
+      "description": "PASTILHA FREIO ACDELCO",
+      "unit": "unidade",
+      "price": 165.72
+    },
+    {
+      "code": "84390002",
+      "description": "ELEMENTO FILTRA AR",
+      "unit": "unidade",
+      "price": 0
+    },
+    {
+      "code": "98553888",
+      "description": "OLEO MOTOR 0W20 SINTETICO API SP",
+      "unit": "litro",
+      "price": 0
+    },
+    {
+      "code": "ADS52GD",
+      "description": "BATERIA ACDELCO SIL 52 AH",
+      "unit": "unidade",
+      "price": 535
+    },
+    {
+      "code": "19527757",
+      "description": "DISCO DE FREIO 14\" 256X22",
+      "unit": "unidade",
+      "price": 135.99
+    },
+    {
+      "code": "231843",
+      "description": "PNEU 185/65R15 88H (IMPORTADO)",
+      "unit": "unidade",
+      "price": 305.88
+    },
+    {
+      "code": "24422061",
+      "description": "CILINDRO AUX. ATUADOR",
+      "unit": "unidade",
+      "price": 565.65
+    },
+    {
+      "code": "24422066",
+      "description": "TUBO CILINDRO ACIONADOR",
+      "unit": "unidade",
+      "price": 69.94
+    },
+    {
+      "code": "55503906",
+      "description": "BICO INJETOR COMBUSTIVEL",
+      "unit": "unidade",
+      "price": 524.79
+    },
+    {
+      "code": "98556611",
+      "description": "OLEO TRANSMISSÃO 75W80 - GL4",
+      "unit": "unidade",
+      "price": 197
+    },
+    {
+      "code": "19527766",
+      "description": "DISCO FREIO DIANTEIRO ACDELCO",
+      "unit": "unidade",
+      "price": 241.33
+    },
+    {
+      "code": "26647803",
+      "description": "SENSOR PRESSAO PNEU ARO",
+      "unit": "unidade",
+      "price": 65.55
+    },
+    {
+      "code": "55487381",
+      "description": "TAMPA FRONTAL MOTOR 1.2",
+      "unit": "unidade",
+      "price": 150.2
+    },
+    {
+      "code": "98552043",
+      "description": "COLA SELADOR JUNTA LIQUIDA",
+      "unit": "unidade",
+      "price": 38.89
+    },
+    {
+      "code": "19522325",
+      "description": "FILTRO OLEO LUBRIFICANTE",
+      "unit": "unidade",
+      "price": 27.81
+    },
+    {
+      "code": "2PNEU039",
+      "description": "PNEU 215/60R16 LH41 LAUFENN",
+      "unit": "unidade",
+      "price": 258.83
+    },
+    {
+      "code": "26317616",
+      "description": "INSULATOR-LWR",
+      "unit": "unidade",
+      "price": 24.55
+    },
+    {
+      "code": "26413352",
+      "description": "ISOLADOR DE BORRACHA",
+      "unit": "unidade",
+      "price": 146.49
+    },
+    {
+      "code": "09599297",
+      "description": "PORCA CROMADA RODA",
+      "unit": "unidade",
+      "price": 15.79
+    },
+    {
+      "code": "11611063",
+      "description": "PRISIONEIRO DA RODA M12X1,5X44",
+      "unit": "unidade",
+      "price": 21.84
+    },
+    {
+      "code": "25197617",
+      "description": "VALVULA DE ESCAPE",
+      "unit": "unidade",
+      "price": 71.72
+    },
+    {
+      "code": "25202590",
+      "description": "CABEÇOTE COM VALVULA",
+      "unit": "unidade",
+      "price": 0
+    },
+    {
+      "code": "25205522",
+      "description": "VALVULA ATUADORA COMANDO",
+      "unit": "unidade",
+      "price": 411.32
+    },
+    {
+      "code": "25205813",
+      "description": "TENSIONADOR CORREIA DENTADA",
+      "unit": "unidade",
+      "price": 306.53
+    },
+    {
+      "code": "25208523",
+      "description": "CORREIA DENTADA",
+      "unit": "unidade",
+      "price": 589.99
+    },
+    {
+      "code": "55486357",
+      "description": "CORREIA DA BOMBA DE OLEO",
+      "unit": "unidade",
+      "price": 123
+    },
+    {
+      "code": "55487413",
+      "description": "PARAFUSO M10X1.5X94 CABEÇOTE",
+      "unit": "unidade",
+      "price": 24.73
+    },
+    {
+      "code": "55489460",
+      "description": "VEDADOR DE VALVULA",
+      "unit": "unidade",
+      "price": 9.91
+    },
+    {
+      "code": "55495082",
+      "description": "BOMBA DE VACUO 1.0 ASPIRADO",
+      "unit": "unidade",
+      "price": 491.79
+    },
+    {
+      "code": "55496009",
+      "description": "VEDADOR VALVULA ADMISSÃO",
+      "unit": "unidade",
+      "price": 7.68
+    },
+    {
+      "code": "55496633",
+      "description": "VALVULA DE ADMISSÃO",
+      "unit": "unidade",
+      "price": 34.53
+    },
+    {
+      "code": "55497312",
+      "description": "JUNTA CABEÇOTE 1.0 TURBO",
+      "unit": "unidade",
+      "price": 212.29
+    },
+    {
+      "code": "55509157",
+      "description": "TAMPA FRONTAL C/ VEDADOR",
+      "unit": "unidade",
+      "price": 123.97
+    },
+    {
+      "code": "55510150",
+      "description": "CATER OLEO MOTOR",
+      "unit": "unidade",
+      "price": 236.48
+    },
+    {
+      "code": "55569172",
+      "description": "BALANCIM AJUSTADOR VALVULA",
+      "unit": "unidade",
+      "price": 130.37
+    },
+    {
+      "code": "93286309",
+      "description": "ADITIVO RADIADOR ROSA",
+      "unit": "unidade",
+      "price": 39.82
+    },
+    {
+      "code": "93205290",
+      "description": "FLUIDO DE FREIO DOT4",
+      "unit": "unidade",
+      "price": 39.78
+    },
+    {
+      "code": "26214160",
+      "description": "RODA DE AÇO 16\"",
+      "unit": "unidade",
+      "price": 969.65
+    },
+    {
+      "code": "2CCV32765",
+      "description": "FILTRO AR CONDICIONADO POLO",
+      "unit": "unidade",
+      "price": 19
+    },
+    {
+      "code": "2CCV36603",
+      "description": "FILTRO AR POLO",
+      "unit": "unidade",
+      "price": 29.75
+    },
+    {
+      "code": "19522337",
+      "description": "FILTRO DE OLEO FRAM PH11457",
+      "unit": "unidade",
+      "price": 18.73
+    },
+    {
+      "code": "25FC0225",
+      "description": "FILTRO COMBUSTIVEL",
+      "unit": "unidade",
+      "price": 15.87
+    },
+    {
+      "code": "90528145",
+      "description": "ANEL BUJAO CARTER BORRACHA",
+      "unit": "unidade",
+      "price": 10.73
+    },
+    {
+      "code": "5W40",
+      "description": "OLEO MOTOR 05W40",
+      "unit": "litro",
+      "price": 40.28
+    },
+    {
+      "code": "11023589",
+      "description": "ANEL BUJAO CARTER",
+      "unit": "unidade",
+      "price": 6.25
+    },
+    {
+      "code": "2CCV32259",
+      "description": "FILTRO DE AR MOTOR FRAM CA12014",
+      "unit": "unidade",
+      "price": 18.42
+    },
+    {
+      "code": "2CCV36908",
+      "description": "FILTRO AR CONDICIONADO FRAM CF9323",
+      "unit": "unidade",
+      "price": 12.77
+    },
+    {
+      "code": "2CCV32029",
+      "description": "FILTRO DE COMBUSTIVEL FRAM G1058F",
+      "unit": "unidade",
+      "price": 11.2
+    },
+    {
+      "code": "2CCV12225",
+      "description": "COXIM SUPERIOR CAMBIO",
+      "unit": "unidade",
+      "price": 132.6
+    }
+  ]
+}

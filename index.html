@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Produtos</title>
+<style>
+:root{--blue:#425466;--blue-dark:#263746;--bg:#f7f8fa;--text:#202a33;--muted:#77838f;--line:#e5e9ed;--red:#bd3434;--green:#18794e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 "Segoe UI",Arial,sans-serif}
+header{background:#fff;color:var(--text);padding:25px max(20px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line)}
+header h1{font-weight:650;letter-spacing:-.5px}header p{color:var(--muted)}
+header h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#e2effa}
+main{max-width:1180px;margin:30px auto;padding:0 18px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:0 5px 22px #142b3b08}
+h2{font-size:18px;margin:0 0 16px}.grid{display:grid;grid-template-columns:1fr 2fr 1fr 1fr;gap:13px}
+label{display:block;font-size:13px;font-weight:650;color:#425466;margin-bottom:6px}input,select{width:100%;padding:11px 12px;border:1px solid #cbd5df;border-radius:7px;font:inherit;background:#fff;color:var(--text);min-width:0}
+input:focus,select:focus{outline:2px solid #83bce9;border-color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.btn{border:0;border-radius:7px;padding:10px 15px;font-weight:650;cursor:pointer;background:#e8eef4;color:#263746}.btn.primary{background:#202b36;color:white}.btn.primary:hover{background:#101820}.btn.danger{background:#fff0f0;color:var(--red)}.btn.green{background:#e8f5ee;color:var(--green)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.toolbar{display:flex;align-items:end;gap:12px;justify-content:space-between;flex-wrap:wrap}.search{flex:1;min-width:240px}.stats{color:var(--muted);font-size:13px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line)}th{background:#f4f7fa;color:#425466;font-size:12px;text-transform:uppercase;letter-spacing:.04em}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f8fbfd}.code{font-weight:700;color:var(--blue-dark)}.price{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.unit{text-transform:lowercase;color:var(--muted)}.row-actions{white-space:nowrap}.row-actions button{padding:6px 9px;margin-right:4px;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:28px}.notice{font-size:13px;color:var(--muted);margin:10px 0 0}.file-input{display:none}.footer-note{font-size:12px;color:var(--muted);margin-top:12px}
+ .toolbar-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.modal-backdrop{position:fixed;inset:0;z-index:20;background:rgba(19,29,39,.48);display:flex;align-items:center;justify-content:center;padding:18px}.modal-backdrop[hidden]{display:none}.modal-card{width:min(680px,100%);max-height:calc(100vh - 36px);overflow:auto;background:#fff;border-radius:14px;padding:25px;box-shadow:0 22px 70px #10182040;animation:modalIn .16s ease-out}.modal-heading{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px}.modal-heading h2{margin:4px 0 0;font-size:21px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--muted)}.close-modal{border:0;background:#f1f3f5;color:#53606c;width:34px;height:34px;border-radius:50%;font-size:23px;line-height:1;cursor:pointer}.close-modal:hover{background:#e6eaee}.form-panel{display:none}@keyframes modalIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}header h1{font-size:21px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.grid .wide{grid-column:auto}.panel{padding:15px}}
+@media print{body{background:#fff}header{background:#fff;color:#000;box-shadow:none;padding:0 0 15px}.modal-backdrop{display:none!important}header p{color:#444}main{max-width:none;margin:0;padding:0}.no-print,.form-panel,.toolbar .search{display:none!important}.panel{border:0;box-shadow:none;padding:0}.table-wrap{border:0}table{min-width:0}th,td{padding:8px;border-bottom:1px solid #bbb}.row-actions{display:none!important}#reportTitle{display:block!important}}
+#reportTitle{display:none}
+</style>
+</head>
+<body>
+<header><h1>Cadastro de Produtos</h1><p>Controle local de produtos, unidades e preços</p></header>
+<main>
+<section class="modal-backdrop" id="productModal" hidden role="dialog" aria-modal="true" aria-labelledby="formTitle">
+<div class="modal-card">
+  <div class="modal-heading"><div><span class="eyebrow">PRODUTOS</span><h2 id="formTitle">Cadastrar produto</h2></div><button class="close-modal" type="button" id="closeModal" aria-label="Fechar">×</button></div>
+  <form id="productForm">
+    <div class="grid">
+      <div><label for="code">Código do produto</label><input id="code" maxlength="40" required autocomplete="off" placeholder="Ex.: ABC123"></div>
+      <div class="wide"><label for="description">Descrição</label><input id="description" maxlength="160" required autocomplete="off" placeholder="Descrição do produto"></div>
+      <div><label for="unit">Unidade</label><select id="unit"><option value="unidade">Unidade</option><option value="porção">Porção</option><option value="litro">Litro</option><option value="kg">Kg</option></select></div>
+      <div><label for="price">Preço (R$)</label><input id="price" inputmode="decimal" required autocomplete="off" placeholder="0,00"></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" type="submit" id="saveBtn">Salvar produto</button>
+      <button class="btn" type="button" id="cancelBtn" hidden>Cancelar edição</button>
+      <button class="btn" type="reset" id="clearBtn">Limpar campos</button>
+    </div>
+    <p class="notice">O código aceita letras e números e é convertido para maiúsculas. A descrição também é salva em maiúsculas. O preço é informado em reais.</p>
+  </form>
+</div>
+</section>
+
+<section class="panel">
+  <div class="toolbar">
+    <div class="search"><label for="search">Pesquisar por código ou descrição</label><input id="search" placeholder="Digite o código ou parte da descrição..."></div>
+    <div class="toolbar-right"><div class="stats" id="count">0 produtos cadastrados</div><button class="btn primary" id="newProductBtn" type="button">+ Novo produto</button></div>
+  </div>
+  <div class="actions no-print" style="margin:18px 0">
+    <button class="btn green" id="exportBtn" type="button">Exportar dados (JSON)</button>
+    <button class="btn" id="importBtn" type="button">Importar dados (JSON)</button>
+    <input class="file-input" id="importFile" type="file" accept=".json,application/json">
+    <button class="btn" id="printBtn" type="button">Imprimir relatório</button>
+  </div>
+  <h2 id="reportTitle">Relatório de produtos cadastrados</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Código</th><th>Descrição</th><th>Unidade</th><th class="price">Preço</th><th class="no-print">Ações</th></tr></thead>
+      <tbody id="productRows"></tbody>
+    </table>
+    <div class="empty" id="empty">Nenhum produto cadastrado.</div>
+  </div>
+  <p class="footer-note">Os dados ficam armazenados neste navegador e neste dispositivo. Exporte um arquivo JSON regularmente para manter uma cópia de segurança.</p>
+</section>
+</main>
+<script>
+(() => {
+  "use strict";
+  const STORAGE_KEY = "cadastro_produtos_v1";
+  const $ = id => document.getElementById(id);
+  let products = loadProducts();
+  let editingCode = null;
+
+  function loadProducts(){
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed.filter(validProduct) : [];
+    } catch { return []; }
+  }
+  function validProduct(p){
+    return p && typeof p.code === "string" && typeof p.description === "string" &&
+      ["unidade","porção","litro","kg"].includes(p.unit) && Number.isFinite(Number(p.price));
+  }
+  function persist(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); return true; }
+    catch { alert("Não foi possível salvar no armazenamento local. Exporte os dados e libere espaço no navegador."); return false; }
+  }
+  function normalizeCode(value){ return value.trim().toUpperCase(); }
+  function normalizeDescription(value){ return value.trim().toLocaleUpperCase("pt-BR"); }
+  function parsePrice(value){
+    let s = String(value).trim().replace(/R\$\s?/gi,"").replace(/\s/g,"");
+    if(!s) return NaN;
+    // Aceita digitação brasileira (1.234,56) e decimal simples (1234.56).
+    if(s.includes(",")) s = s.replace(/\./g,"").replace(",",".");
+    const n = Number(s);
+    return Number.isFinite(n) && n >= 0 ? Math.round((n + Number.EPSILON)*100)/100 : NaN;
+  }
+  function formatBRL(value){
+    return Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+  }
+  function formatInputPrice(value){
+    const digits = String(value).replace(/\D/g,"");
+    if(!digits) return "";
+    return (Number(digits)/100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  function resetForm(){
+    $("productForm").reset(); $("unit").value="unidade"; $("price").value="";
+    editingCode=null; $("formTitle").textContent="Cadastrar produto";
+    $("saveBtn").textContent="Salvar produto"; $("cancelBtn").hidden=true; $("code").disabled=false;
+  }
+  function render(){
+    const term=$("search").value.trim().toLocaleUpperCase("pt-BR");
+    const filtered=products.filter(p=>p.code.includes(term)||p.description.includes(term))
+      .sort((a,b)=>a.code.localeCompare(b.code,"pt-BR"));
+    $("productRows").replaceChildren();
+    $("empty").hidden=filtered.length>0;
+    $("count").textContent=`${filtered.length} de ${products.length} produto(s)`;
+    for(const p of filtered){
+      const tr=document.createElement("tr");
+      const values=[["code",p.code],["description",p.description],["unit",p.unit],["price",formatBRL(p.price)]];
+      values.forEach(([cls,val])=>{const td=document.createElement("td");td.textContent=val;if(cls==="code")td.className="code";if(cls==="unit")td.className="unit";if(cls==="price")td.className="price";tr.append(td);});
+      const actions=document.createElement("td");actions.className="row-actions no-print";
+      const edit=document.createElement("button");edit.className="btn";edit.type="button";edit.textContent="Editar";edit.addEventListener("click",()=>editProduct(p.code));
+      const del=document.createElement("button");del.className="btn danger";del.type="button";del.textContent="Excluir";del.addEventListener("click",()=>deleteProduct(p.code));
+      actions.append(edit,del);tr.append(actions);$("productRows").append(tr);
+    }
+  }
+  function openModal(){
+    $("productModal").hidden=false;
+    document.body.style.overflow="hidden";
+    setTimeout(()=>$("code").focus(),30);
+  }
+  function closeModal(){
+    $("productModal").hidden=true;
+    document.body.style.overflow="";
+    resetForm();
+  }
+  function editProduct(code){
+    const p=products.find(x=>x.code===code);if(!p)return;
+    editingCode=p.code;$("code").value=p.code;$("code").disabled=true;
+    $("description").value=p.description;$("unit").value=p.unit;$("price").value=Number(p.price).toLocaleString("pt-BR",{minimumFractionDigits:2});
+    $("formTitle").textContent="Editar produto";$("saveBtn").textContent="Salvar alterações";$("cancelBtn").hidden=false;
+    openModal();
+  }
+  function deleteProduct(code){
+    const p=products.find(x=>x.code===code);if(!p)return;
+    const ok=confirm(`Excluir o produto ${p.code} - ${p.description}?\n\nEsta ação é irreversível. Se não houver um backup exportado, os dados excluídos não poderão ser recuperados.\n\nDeseja continuar?`);
+    if(!ok)return;
+    const previous=products;products=products.filter(x=>x.code!==code);
+    if(!persist()){products=previous;return;}
+    if(editingCode===code)resetForm();render();
+  }
+  $("productForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const code=normalizeCode($("code").value),description=normalizeDescription($("description").value);
+    const unit=$("unit").value,price=parsePrice($("price").value);
+    if(!/^[A-Z0-9]+$/.test(code)){alert("O código deve conter somente letras e números (sem espaços ou símbolos).");$("code").focus();return;}
+    if(!description){alert("Informe a descrição do produto.");return;}
+    if(!Number.isFinite(price)){alert("Informe um preço válido e não negativo.");$("price").focus();return;}
+    const existing=products.find(p=>p.code===code);
+    if(existing && editingCode!==code){
+      const update=confirm(`O código ${code} já está cadastrado (${existing.description}).\n\nDeseja atualizar o produto existente com os novos dados?`);
+      if(!update)return;
+      const previous=products;products=products.map(p=>p.code===code?{code,description,unit,price}:p);
+      if(!persist()){products=previous;return;}
+    } else if(editingCode){
+      const previous=products;products=products.map(p=>p.code===editingCode?{code,description,unit,price}:p);
+      if(!persist()){products=previous;return;}
+    } else {
+      products.push({code,description,unit,price});
+      if(!persist()){products.pop();return;}
+    }
+    closeModal();render();
+  });
+  $("cancelBtn").addEventListener("click",closeModal);
+  $("clearBtn").addEventListener("click",()=>setTimeout(()=>{if(editingCode===null){$("unit").value="unidade";$("price").value="";$("code").focus();}},0));
+  $("newProductBtn").addEventListener("click",()=>{resetForm();openModal();});
+  $("closeModal").addEventListener("click",closeModal);
+  $("productModal").addEventListener("click",e=>{if(e.target===$("productModal"))closeModal();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("productModal").hidden)closeModal();});
+  $("code").addEventListener("input",e=>{const pos=e.target.selectionStart;e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");e.target.setSelectionRange(pos,pos);});
+  $("description").addEventListener("input",e=>{const pos=e.target.selectionStart;e.target.value=e.target.value.toLocaleUpperCase("pt-BR");e.target.setSelectionRange(pos,pos);});
+  $("price").addEventListener("input",e=>{e.target.value=formatInputPrice(e.target.value);});
+  $("search").addEventListener("input",render);
+  $("exportBtn").addEventListener("click",()=>{
+    const data={format:"cadastro-produtos",version:1,exportedAt:new Date().toISOString(),products};
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=`produtos-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);
+  });
+  $("importBtn").addEventListener("click",()=>$("importFile").click());
+  $("importFile").addEventListener("change",async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{
+      const data=JSON.parse(await file.text());
+      const incoming=Array.isArray(data)?data:data.products;
+      if(!Array.isArray(incoming))throw new Error("O arquivo não contém uma lista de produtos válida.");
+      let added=0,updated=0,skipped=0,invalid=0;
+      for(const raw of incoming){
+        if(!raw||raw.code==null||raw.description==null){invalid++;continue;}
+        const code=normalizeCode(String(raw.code)),description=normalizeDescription(String(raw.description));
+        const unit=["unidade","porção","litro","kg"].includes(String(raw.unit||"unidade").toLocaleLowerCase("pt-BR"))?String(raw.unit||"unidade").toLocaleLowerCase("pt-BR"):"unidade";
+        const price=parsePrice(String(raw.price??""));
+        if(!/^[A-Z0-9]+$/.test(code)||!description||!Number.isFinite(price)){invalid++;continue;}
+        const idx=products.findIndex(p=>p.code===code);
+        if(idx>=0){
+          const choice=confirm(`O produto ${code} - ${description} já existe.\n\nOK = atualizar com os dados do arquivo\nCancelar = manter o cadastro atual`);
+          if(choice){products[idx]={code,description,unit,price};updated++;}else skipped++;
+        }else{products.push({code,description,unit,price});added++;}
+      }
+      if(!persist()){return;}
+      render();
+      alert(`Importação concluída.\n\nAdicionados: ${added}\nAtualizados: ${updated}\nMantidos sem alteração: ${skipped}\nRegistros inválidos ignorados: ${invalid}`);
+    }catch(err){alert("Não foi possível importar o arquivo: "+err.message);}
+    finally{e.target.value="";}
+  });
+  $("printBtn").addEventListener("click",()=>window.print());
+  render();
+})();
+</script>
+</body>
+</html>
